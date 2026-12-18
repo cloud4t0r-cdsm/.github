@@ -29,7 +29,56 @@ Shell basé sur **GNU bash 5.3.15 patché** :
 - RPM portables signés GPG, basés **Debian 11 / glibc 2.31** avec OpenSSL,
   zlib et terminfo liés statiquement.
 
-## Installation rapide (RPM)
+## Installation automatique
+
+Le script `install.sh` de `cbash` installe ou met à jour `libcdsm` + `cbash`
+et configure un cluster CDSM de façon interactive (bannière animée, couleurs,
+valeurs par défaut proposées) :
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/cloud4t0r-cdsm/cbash/main/install.sh | bash
+```
+
+Ou après téléchargement et relecture :
+
+```sh
+curl -fsSLO https://raw.githubusercontent.com/cloud4t0r-cdsm/cbash/main/install.sh
+less install.sh
+bash install.sh
+```
+
+Ce que fait `install.sh` :
+
+- **choisit automatiquement** les RPM portables signés depuis les Releases
+  GitHub si la machine est x86_64 avec glibc ≥ 2.31 et `dnf`/`yum`
+  (Fedora, RHEL/Rocky 9+...) ; sinon compile et installe depuis les sources
+  (OpenSSL 3.5.4 statique construit si nécessaire) ;
+- **met à jour** l'installation si `cbash` est déjà présent ;
+- demande les paramètres du cluster avec valeurs par défaut : nom
+  (`moncluster`), token (réutilisé ou généré), CIDR (réseau local détecté),
+  port (`9000`), budget (`1048576`), options GC/timeouts optionnelles ;
+- écrit `/etc/cbash/<cluster>.env` (`0600 root:root`), crée groupe `cdsm` /
+  compte `cdsm-agent`, ajoute l'utilisateur au groupe `cdsm` ;
+- installe et **démarre le service avec activation au boot** : systemd
+  (`cbash-agent@<cluster>.socket` + `.service`), OpenRC, SysV init ou lanceur
+  manuel selon le système.
+
+Options utiles : `--version vX.Y.Z`, `--from-rpm`, `--from-source`,
+`--cluster NAME`, `--cidr CIDR`, `--port PORT`, `--budget OCTETS`,
+`--no-config`, `--non-interactive`, `--plain`, `--help`.
+
+```sh
+bash install.sh --help
+```
+
+À la fin :
+
+```sh
+export CBASH_SOCKET=/run/cbash/<cluster>.sock
+exec cbash
+```
+
+## Installation manuelle (RPM)
 
 Les RPM signés sont publiés dans les **Releases** des deux dépôts :
 [libcdsm releases](https://github.com/cloud4t0r-cdsm/libcdsm/releases) ·
