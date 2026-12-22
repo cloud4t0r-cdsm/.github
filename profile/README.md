@@ -119,8 +119,8 @@ Les RPM signés sont publiés dans les **Releases** des deux dépôts :
 
 ```sh
 rpm --import packaging/RPM-GPG-KEY-cloud4t0r.asc
-rpm --checksig libcdsm-1.0.0-1.x86_64.rpm cbash-1.0.0-1.x86_64.rpm
-sudo dnf install ./libcdsm-1.0.0-1.x86_64.rpm ./cbash-1.0.0-1.x86_64.rpm
+rpm --checksig libcdsm-1.0.1-1.x86_64.rpm cbash-1.0.1-1.x86_64.rpm
+sudo dnf install ./libcdsm-1.0.1-1.x86_64.rpm ./cbash-1.0.1-1.x86_64.rpm
 ```
 
 Les RPM portables nécessitent une **glibc ≥ 2.31** (Debian 11+, Ubuntu 22.04+,
