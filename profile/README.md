@@ -78,6 +78,33 @@ export CBASH_SOCKET=/run/cbash/<cluster>.sock
 exec cbash
 ```
 
+## Désinstallation
+
+Le script gère aussi la désinstallation :
+
+```sh
+# Désinstallation complète (confirmation interactive)
+sudo bash install.sh --uninstall
+
+# Sans confirmation (scripts / automatisation)
+sudo bash install.sh --uninstall --yes
+
+# Retirer uniquement un cluster (les autres et les binaires restent)
+sudo bash install.sh --uninstall --cluster moncluster --yes
+
+# Directement depuis GitHub
+curl -fsSL https://raw.githubusercontent.com/cloud4t0r-cdsm/cbash/main/install.sh \
+  | sudo bash -s -- --uninstall
+```
+
+`--uninstall` arrête et supprime le service et la configuration du/des
+cluster(s) ciblé(s) (systemd, OpenRC, SysV init ou lanceur manuel), les
+fichiers `/etc/cbash/<cluster>.env` et `/run/cbash/<cluster>.sock`. Si c'est
+le dernier cluster, il retire aussi les paquets RPM (ou les binaires et
+bibliothèques installés depuis les sources), `/etc/tmpfiles.d/cbash.conf`, le
+compte `cdsm-agent` et le groupe `cdsm` ; le préfixe OpenSSL statique
+`/opt/openssl-3.5.4` est conservé avec un avertissement.
+
 ## Installation manuelle (RPM)
 
 Les RPM signés sont publiés dans les **Releases** des deux dépôts :
