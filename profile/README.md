@@ -78,6 +78,12 @@ export CBASH_SOCKET=/run/cbash/<cluster>.sock
 exec cbash
 ```
 
+Si `CBASH_SOCKET` n'est pas définie et qu'un seul cluster est configuré dans
+`/etc/cbash`, `cbash` sélectionne et exporte automatiquement son socket
+(`/run/cbash/<cluster>.sock`). Si plusieurs clusters existent, `declare -C`
+affiche la liste des clusters disponibles dans `/etc/cbash` et la valeur de
+`CBASH_SOCKET` à définir.
+
 ## Désinstallation
 
 Le script gère aussi la désinstallation :
